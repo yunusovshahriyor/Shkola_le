@@ -1,0 +1,43 @@
+:root {
+  /* Chalkboard design system */
+  --color-board: #1b3022;
+  --color-board-dark: #152820;
+  --color-board-light: #2a4538;
+  --color-cream: #f7f5f0;
+  --color-cream-dark: #ebe8e0;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-chalk: #ffffff;
+  --color-text: #2d3b34;
+  --color-text-muted: #5a6b62;
+  --color-heading: #1b3022;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 8px 32px rgba(27, 48, 34, 0.08);
+  --shadow-card: 0 4px 20px rgba(27, 48, 34, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-cream);
+  line-height: 1.55;
+}
+
+#root {
+  min-height: 100vh;
+}

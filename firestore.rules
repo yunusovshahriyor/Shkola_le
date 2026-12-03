@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Танҳо хониш барои ҳама (сайт), навиштан танҳо аз тарафи бот (Admin SDK,
+    // ки аз қоидаҳо мегузарад) — на аз браузер.
+    match /phrases/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /quizzes/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
