@@ -1,3 +1,4 @@
+import { withBase } from '../utils/withBase'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import './ProjectsSection.css'
 
@@ -93,7 +94,7 @@ export default function ProjectsSection() {
               <div className="projects__visual">
                 <div className="projects__phone">
                   <img
-                    src={project.image}
+                    src={withBase(project.image)}
                     alt={project.title}
                     loading="lazy"
                   />

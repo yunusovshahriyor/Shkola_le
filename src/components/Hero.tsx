@@ -1,3 +1,4 @@
+import { withBase } from '../utils/withBase'
 import type { CSSProperties } from 'react'
 import './Hero.css'
 
@@ -23,7 +24,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero__bg" aria-hidden="true">
-        <img src="/img_hero.jpg" alt="" className="hero__bg-image" />
+        <img src={withBase("/img_hero.jpg")} alt="" className="hero__bg-image" />
         <div className="hero__bg-overlay" />
         <div className="hero__bg-shine" />
       </div>

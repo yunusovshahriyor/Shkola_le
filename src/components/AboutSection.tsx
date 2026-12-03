@@ -1,3 +1,4 @@
+import { withBase } from '../utils/withBase'
 import { useEffect, useRef, useState } from 'react'
 import './AboutSection.css'
 
@@ -48,7 +49,7 @@ export default function AboutSection() {
             <div className="about__photo-frame">
               <div className="about__photo-glow" aria-hidden="true" />
               <img
-                src="/img_lutfullo.png"
+                src={withBase("/img_lutfullo.png")}
                 alt="Лутфулло Элмуродов — преподаватель русского языка"
                 className="about__photo"
                 width={480}

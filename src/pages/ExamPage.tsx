@@ -1,3 +1,4 @@
+import { withBase } from '../utils/withBase'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import TestsSubnav from '../components/TestsSubnav'
@@ -222,7 +223,7 @@ function ExamPlayer({ variant, variants, onFinish, onExit, onPickVariant }: Play
                   {q.type === 'image' ? (
                     <span className="exam-result__review-img">
                       <span className="exam-result__review-a">Правильный ответ:</span>
-                      <img src={q.images?.find((img) => img.isCorrect)?.src} alt="Правильный ответ" />
+                      <img src={withBase(q.images?.find((img) => img.isCorrect)?.src)} alt="Правильный ответ" />
                     </span>
                   ) : (
                     <span className="exam-result__review-a">Правильный ответ: {correctAnswerText(q)}</span>
@@ -356,11 +357,11 @@ function QuestionView({ question, isLast, onNext }: QuestionViewProps) {
       {question.text ? <p className="exam-question__text">{question.text}</p> : null}
 
       {illustrations.map((img) => (
-        <img key={img.src} className="exam-question__illustration" src={img.src} alt="Иллюстрация к заданию" />
+        <img key={img.src} className="exam-question__illustration" src={withBase(img.src)} alt="Иллюстрация к заданию" />
       ))}
 
       {question.audioUrl ? (
-        <audio className="exam-question__audio" controls preload="metadata" src={question.audioUrl}>
+        <audio className="exam-question__audio" controls preload="metadata" src={withBase(question.audioUrl)}>
           Ваш браузер не поддерживает аудио.
         </audio>
       ) : null}
@@ -381,7 +382,7 @@ function QuestionView({ question, isLast, onNext }: QuestionViewProps) {
                   disabled={imagePick !== undefined}
                   onClick={() => setImagePick(i)}
                 >
-                  <img src={img.src} alt={`Вариант ${i + 1}`} />
+                  <img src={withBase(img.src)} alt={`Вариант ${i + 1}`} />
                   {state === 'correct' || state === 'incorrect' ? (
                     <span className={`exam-badge exam-badge--${state}`} aria-hidden="true">
                       {state === 'correct' ? '✓' : '✗'}
