@@ -99,7 +99,7 @@ function Intro({ saved, onStart }: { saved: SavedResult | null; onStart: () => v
         <h1 className="exam-page__title">Определите свой уровень русского языка</h1>
         <p className="exam-page__intro">
           Бесплатный тест из {total} вопросов — от простых к сложным. Внимательно читайте каждый вопрос и
-          выбирайте один ответ. В конце вы узнаете свой уровень (от A0 до C1) и получите рекомендации.
+          выбирайте один ответ — правильный ответ будет показан сразу. В конце вы узнаете свой уровень (от A0 до C1) и получите рекомендации.
         </p>
       </header>
 
@@ -182,20 +182,41 @@ function Player({ answers, onAnswer, onExit }: PlayerProps) {
 
         <div className="exam-question__group">
           <ul className="exam-question__options">
-            {question.options.map((option, i) => (
-              <li key={option}>
-                <button
-                  type="button"
-                  className={`exam-question__option ${picked === i ? 'exam-question__option--picked' : ''}`}
-                  aria-pressed={picked === i}
-                  onClick={() => setPicked(i)}
-                >
-                  <span className="exam-question__option-text">{option}</span>
-                </button>
-              </li>
-            ))}
+            {question.options.map((option, i) => {
+              let state = ''
+              if (picked !== null) {
+                if (i === question.correct) state = 'correct'
+                else if (i === picked) state = 'incorrect'
+              }
+              return (
+                <li key={option}>
+                  <button
+                    type="button"
+                    className={`exam-question__option ${state ? `exam-question__option--${state}` : ''}`}
+                    disabled={picked !== null}
+                    onClick={() => setPicked(i)}
+                  >
+                    <span className="exam-question__option-text">{option}</span>
+                    {state ? (
+                      <span className={`exam-badge exam-badge--${state}`} aria-hidden="true">
+                        {state === 'correct' ? '✓' : '✗'}
+                      </span>
+                    ) : null}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </div>
+
+        {picked !== null ? (
+          <p
+            className={`level-feedback ${picked === question.correct ? 'level-feedback--ok' : 'level-feedback--bad'}`}
+            role="status"
+          >
+            {picked === question.correct ? 'Правильно! 👍' : `Неправильно. Правильный ответ: ${question.options[question.correct]}`}
+          </p>
+        ) : null}
 
         <div className="exam-question__footer">
           <button type="button" className="exam-btn exam-btn--primary" disabled={picked === null} onClick={next}>
