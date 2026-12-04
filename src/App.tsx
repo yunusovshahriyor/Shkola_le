@@ -21,6 +21,7 @@ function App() {
         <Route path="/level" element={<LevelPage />} />
         <Route path="/exam" element={<Navigate to="/exam/patent" replace />} />
         <Route path="/exam/:examType" element={<ExamPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <footer className="footer">
