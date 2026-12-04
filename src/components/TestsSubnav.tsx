@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import './TestsSubnav.css'
 
 const testsLinks = [
+  { to: '/level', label: 'Уровень' },
   { to: '/exam/patent', label: 'Патент' },
   { to: '/exam/rvp', label: 'РВП' },
   { to: '/exam/vnz', label: 'ВНЖ' },

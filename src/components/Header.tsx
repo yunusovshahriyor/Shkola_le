@@ -1,12 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
+import { withBase } from '../utils/withBase'
 import './Header.css'
 
 type NavChild = { label: string; href: string }
 type NavItem = { label: string; href: string; children?: readonly NavChild[] }
 
 const testsChildren: readonly NavChild[] = [
+  { label: 'Уровень русского', href: '/level' },
   { label: 'Патент', href: '/exam/patent' },
   { label: 'РВП', href: '/exam/rvp' },
   { label: 'ВНЖ', href: '/exam/vnz' },
@@ -53,7 +55,7 @@ export default function Header() {
 
   const resolveHref = (href: string) => {
     if (isRoutePath(href)) return href
-    return onHome ? href : `/${href}`
+    return onHome ? href : (withBase(`/${href}`) as string)
   }
 
   const isItemActive = (href: string) =>

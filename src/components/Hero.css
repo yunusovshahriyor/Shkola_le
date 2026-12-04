@@ -128,6 +128,25 @@
   transform: translateY(0) scale(0.98);
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__cta--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+  animation: hero-fade-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.hero__cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
 /* ── Features row ── */
 .hero__features {
   display: grid;

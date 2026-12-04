@@ -495,3 +495,22 @@
     transform: none;
   }
 }
+
+.courses__level-link {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.courses__level-link:hover {
+  background: rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}

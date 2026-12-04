@@ -1,0 +1,241 @@
+/* ── Тест на уровень: дополняет ExamPage.css ── */
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 96px;
+  padding: 0 18px;
+  border-radius: 28px;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--level-color, var(--color-board));
+  box-shadow: 0 10px 30px rgba(27, 48, 34, 0.2);
+}
+
+.level-badge--sm {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.level-badge[data-level='A0'] { --level-color: #8a9a91; }
+.level-badge[data-level='A1'] { --level-color: #4f9a76; }
+.level-badge[data-level='A2'] { --level-color: #2a7a5a; }
+.level-badge[data-level='B1'] { --level-color: #2563eb; }
+.level-badge[data-level='B2'] { --level-color: #1d4ed8; }
+.level-badge[data-level='C1'] { --level-color: #1b3022; }
+
+/* Intro */
+.level-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1.5px solid var(--color-cream-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.level-intro__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-intro__facts li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+}
+
+.level-intro__facts strong {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: var(--color-heading);
+}
+
+.level-intro__facts span {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.level-intro__scale {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-intro__scale li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.level-intro__saved {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.level-intro__start {
+  min-width: 240px;
+  padding: 15px 32px;
+  font-size: 17px;
+}
+
+/* Result */
+.level-result__hero {
+  gap: 10px;
+  text-align: center;
+}
+
+.level-result__label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.level-result__group {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.level-result__desc,
+.level-result__advice {
+  max-width: 520px;
+  margin: 0;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.level-result__advice {
+  color: var(--color-text-muted);
+}
+
+.level-result__breakdown {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1.5px solid var(--color-cream-dark);
+}
+
+.level-result__breakdown ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-result__breakdown li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0.6;
+}
+
+.level-result__breakdown li.is-passed {
+  opacity: 1;
+}
+
+.level-result__bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-cream-dark);
+  overflow: hidden;
+}
+
+.level-result__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-board-light), var(--color-accent));
+}
+
+.level-result__count {
+  min-width: 44px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--color-heading);
+}
+
+.level-result__note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.level-result__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-board-light), var(--color-board));
+}
+
+.level-result__cta h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+}
+
+.level-result__cta p {
+  margin: 0 0 8px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.level-result__cta .exam-btn--primary {
+  text-decoration: none;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.level-page .exam-result__review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .level-intro__scale {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .level-intro__start {
+    width: 100%;
+  }
+}

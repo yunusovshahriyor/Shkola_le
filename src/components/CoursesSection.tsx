@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import './CoursesSection.css'
 
 const formatBenefits = [
@@ -124,6 +125,9 @@ export default function CoursesSection() {
               Zoom
             </span>
           </p>
+          <Link to="/level" className="courses__level-link">
+            Не знаете свой уровень? Пройдите бесплатный тест →
+          </Link>
         </header>
 
         <div className="courses__benefits-block">

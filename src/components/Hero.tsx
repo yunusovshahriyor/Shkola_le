@@ -1,5 +1,6 @@
 import { withBase } from '../utils/withBase'
 import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import './Hero.css'
 
 const features = [
@@ -39,9 +40,14 @@ export default function Hero() {
             Современные методы обучения, опытные преподаватели и индивидуальный
             подход к каждому ученику
           </p>
-          <a href="#courses" className="hero__cta">
-            Подробнее...
-          </a>
+          <div className="hero__actions">
+            <a href="#courses" className="hero__cta">
+              Подробнее...
+            </a>
+            <Link to="/level" className="hero__cta hero__cta--ghost">
+              Узнать свой уровень
+            </Link>
+          </div>
         </div>
 
         <div className="hero__features">
