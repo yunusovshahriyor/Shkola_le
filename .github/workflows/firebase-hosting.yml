@@ -1,0 +1,58 @@
+name: Deploy to Firebase Hosting (shkolale.ru)
+
+# Ҳар push ба main сайтро месозад ва ба Firebase Hosting (лоиҳаи "shkolale") мефиристад.
+# Барои кор кардан дар GitHub сирри FIREBASE_SERVICE_ACCOUNT_SHKOLALE лозим аст
+# (Settings → Secrets and variables → Actions). То гузоштани он, деплой гузаронида мешавад.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SHKOLALE != '' }}
+    steps:
+      - name: Check Firebase credentials
+        if: env.HAS_SERVICE_ACCOUNT != 'true'
+        run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_SHKOLALE is not set — skipping Firebase deploy."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+
+      - run: npm run build
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        env:
+          VITE_BASE: /
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SHKOLALE }}
+          projectId: shkolale
+          channelId: live
