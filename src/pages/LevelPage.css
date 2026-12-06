@@ -257,3 +257,70 @@
   color: #b4363b;
   background: rgba(224, 85, 90, 0.1);
 }
+
+/* Два уровня (курса): Начинающий / Продвинутый */
+.level-course {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  padding: 16px 32px;
+  border-radius: 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 700;
+  color: #fff;
+  background: #2a7a5a;
+  box-shadow: 0 10px 30px rgba(27, 48, 34, 0.2);
+}
+
+.level-course[data-course='advanced'] {
+  background: #1d4ed8;
+}
+
+.level-intro__courses {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-intro__courses li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid #2a7a5a;
+  background: var(--color-cream);
+}
+
+.level-intro__courses li[data-course='advanced'] {
+  border-left-color: #1d4ed8;
+}
+
+.level-intro__courses strong {
+  font-size: 17px;
+  color: var(--color-heading);
+}
+
+.level-intro__courses span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 560px) {
+  .level-intro__facts li {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 8px;
+  }
+
+  .level-intro__courses {
+    grid-template-columns: 1fr;
+  }
+}

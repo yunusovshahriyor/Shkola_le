@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom'
 import TestsSubnav from '../components/TestsSubnav'
 import {
   computeLevel,
-  levelInfo,
-  levelOrder,
-  levelPassMark,
+  courseForLevel,
+  courseInfo,
   levelQuestions,
   type Level,
   type ResultLevel,
@@ -35,9 +34,6 @@ function save(result: SavedResult) {
 }
 
 const total = levelQuestions.length
-const levelSizes = Object.fromEntries(
-  levelOrder.map((level) => [level, levelQuestions.filter((q) => q.level === level).length]),
-) as Record<Level, number>
 
 type Stage = 'intro' | 'test' | 'result'
 
@@ -99,7 +95,7 @@ function Intro({ saved, onStart }: { saved: SavedResult | null; onStart: () => v
         <h1 className="exam-page__title">Определите свой уровень русского языка</h1>
         <p className="exam-page__intro">
           Бесплатный тест из {total} вопросов — от простых к сложным. Внимательно читайте каждый вопрос и
-          выбирайте один ответ — правильный ответ будет показан сразу. В конце вы узнаете свой уровень (от A0 до C1) и получите рекомендации.
+          выбирайте один ответ — правильный ответ будет показан сразу. В конце вы узнаете свой уровень — «Начинающий» или «Продвинутый» — и какой курс вам подходит.
         </p>
       </header>
 
@@ -114,25 +110,23 @@ function Intro({ saved, onStart }: { saved: SavedResult | null; onStart: () => v
             <span>минут</span>
           </li>
           <li>
-            <strong>A0–C1</strong>
-            <span>результат</span>
+            <strong>2</strong>
+            <span>уровня</span>
           </li>
         </ul>
 
-        <ul className="level-intro__scale">
-          {(['A0', ...levelOrder] as ResultLevel[]).map((level) => (
-            <li key={level}>
-              <span className="level-badge level-badge--sm" data-level={level}>
-                {level}
-              </span>
-              <span>{levelInfo[level].name}</span>
+        <ul className="level-intro__courses">
+          {(['beginner', 'advanced'] as const).map((course) => (
+            <li key={course} data-course={course}>
+              <strong>{courseInfo[course].name}</strong>
+              <span>{courseInfo[course].description}</span>
             </li>
           ))}
         </ul>
 
         {saved ? (
           <p className="level-intro__saved">
-            Ваш прошлый результат: <strong>{saved.level}</strong> — {levelInfo[saved.level].name} ({saved.score} из{' '}
+            Ваш прошлый результат: <strong>{courseInfo[courseForLevel(saved.level)].name}</strong> ({saved.score} из{' '}
             {total})
           </p>
         ) : null}
@@ -231,8 +225,8 @@ function Player({ answers, onAnswer, onExit }: PlayerProps) {
 function Result({ answers, onRestart }: { answers: number[]; onRestart: () => void }) {
   const [showReview, setShowReview] = useState(false)
   const correctByLevel = countCorrect(answers)
-  const level = computeLevel(correctByLevel)
-  const info = levelInfo[level]
+  const course = courseForLevel(computeLevel(correctByLevel))
+  const info = courseInfo[course]
   const score = Object.values(correctByLevel).reduce((a, b) => a + b, 0)
   const wrong = levelQuestions.filter((q, i) => answers[i] !== q.correct)
 
@@ -240,11 +234,9 @@ function Result({ answers, onRestart }: { answers: number[]; onRestart: () => vo
     <div className="exam-result">
       <div className="exam-result__hero level-result__hero">
         <span className="level-result__label">Ваш уровень</span>
-        <span className="level-badge" data-level={level}>
-          {level}
+        <span className="level-course" data-course={course}>
+          {info.name}
         </span>
-        <h2 className="exam-result__title">{info.name}</h2>
-        <p className="level-result__group">{info.group}</p>
         <p className="exam-result__score">
           {score} из {total} <span>правильных ответов</span>
         </p>
@@ -252,36 +244,9 @@ function Result({ answers, onRestart }: { answers: number[]; onRestart: () => vo
         <p className="level-result__advice">{info.advice}</p>
       </div>
 
-      <div className="level-result__breakdown">
-        <h3 className="exam-result__review-title">Результат по уровням</h3>
-        <ul>
-          {levelOrder.map((l) => {
-            const size = levelSizes[l]
-            const passed = correctByLevel[l] >= levelPassMark[l]
-            return (
-              <li key={l} className={passed ? 'is-passed' : ''}>
-                <span className="level-badge level-badge--sm" data-level={l}>
-                  {l}
-                </span>
-                <span className="level-result__bar">
-                  <span style={{ width: `${(correctByLevel[l] / size) * 100}%` }} />
-                </span>
-                <span className="level-result__count">
-                  {correctByLevel[l]}/{size}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        <p className="level-result__note">
-          Уровень засчитывается, если правильно отвечено на большую часть вопросов этого уровня и всех уровней
-          ниже.
-        </p>
-      </div>
-
       <div className="level-result__cta">
-        <h3>Хотите повысить уровень?</h3>
-        <p>Запишитесь на занятия — мы подберём группу под ваш уровень {level}.</p>
+        <h3>Курс «{info.name}»</h3>
+        <p>Запишитесь на занятия — мы добавим вас в группу вашего уровня.</p>
         <Link to="/#contact" className="exam-btn exam-btn--primary">
           Записаться на курс
         </Link>
